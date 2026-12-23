@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import type { GameState, Role } from "../types";
 import { cancelGame } from "../api";
 import { clearRole } from "../roleStorage";
