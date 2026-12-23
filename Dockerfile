@@ -9,9 +9,9 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 FROM node:24-alpine AS runtime
+# Remove npm/corepack from the runtime image (unused at runtime and bundles vulnerable tar/glob/minimatch)
 RUN apk upgrade --no-cache \
-  && npm install -g npm@latest \
-  && npm cache clean --force
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
